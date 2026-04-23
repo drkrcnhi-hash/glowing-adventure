@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가족 가계부</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1><i class="fa-solid fa-wallet"></i> 우리 가족 가계부</h1>
+            <p class="current-month" id="currentMonthDisplay">2026년 4월</p>
+        </header>
+
+        <!-- Dashboard / Summary -->
+        <section class="dashboard">
+            <div class="summary-card balance-card">
+                <h3>총 잔액</h3>
+                <div class="amount" id="totalBalance">0 원</div>
+            </div>
+            <div class="summary-row">
+                <div class="summary-card income-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div>
+                        <h3>이번 달 수입</h3>
+                        <div class="amount" id="totalIncome">0 원</div>
+                    </div>
+                </div>
+                <div class="summary-card expense-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                    <div>
+                        <h3>이번 달 지출</h3>
+                        <div class="amount" id="totalExpense">0 원</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Add Transaction Form -->
+            <section class="add-transaction-section glass-panel">
+                <h2>새 내역 추가</h2>
+                <form id="transactionForm">
+                    <div class="form-group type-toggle">
+                        <input type="radio" id="typeExpense" name="type" value="expense" checked>
+                        <label for="typeExpense" class="toggle-btn expense-btn">지출</label>
+                        
+                        <input type="radio" id="typeIncome" name="type" value="income">
+                        <label for="typeIncome" class="toggle-btn income-btn">수입</label>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">날짜</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">카테고리</label>
+                            <select id="category" required>
+                                <!-- Categories will be populated by JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">금액</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-won-sign"></i>
+                            <input type="number" id="amount" placeholder="금액을 입력하세요" required min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">내용</label>
+                        <input type="text" id="description" placeholder="어디에 쓰셨나요?" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">추가하기</button>
+                </form>
+            </section>
+
+            <!-- Transaction History -->
+            <section class="history-section glass-panel">
+                <div class="history-header">
+                    <h2>최근 내역</h2>
+                    <button id="clearAllBtn" class="text-btn"><i class="fa-regular fa-trash-can"></i> 전체 삭제</button>
+                </div>
+                <div class="transaction-list" id="transactionList">
+                    <!-- Transactions will be injected here -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-receipt"></i>
+                        <p>아직 내역이 없습니다.<br>새로운 수입/지출을 추가해보세요!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
